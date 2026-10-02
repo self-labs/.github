@@ -29,7 +29,9 @@ What lives here is software that already broke in production, was fixed, and
 kept running. Signed firmware for a Bitcoin hardware wallet. A store that erases
 the buyer's personal data 72 hours after delivery. A personnel system with
 around 500 military police officers inside. Docker images that rebuild
-themselves every Sunday and burn no runner minutes when nothing changed.
+themselves every Sunday and burn no runner minutes when nothing changed, one of
+them past ten thousand pulls. Home automation on boards flashed here, with two
+of the fixes it needed now inside Tasmota itself.
 
 When something went wrong, it is written in the repository that it went wrong,
 with a date and a file reference. That is traceability, not modesty.
@@ -38,18 +40,34 @@ with a date and a file reference. That is traceability, not modesty.
 
 | | What it is |
 |---|---|
-| **Wallet Store** | Bitcoin only store. Watch only xpub, every address derived locally, buyer data destroyed 72h after delivery by a scheduled command. |
-| **ALFERES** | Personnel, leave, headcount and health for a military police unit. Administering and commanding are two axes that never mix, and the scope is enforced in SQL with a recursive CTE over the chain of command, not on the screen. |
-| **Jade DIY** | Off the shelf ESP32 boards turned into a working Blockstream Jade. Signed firmware, web flasher, battery and touch logic for four boards. |
+| **Wallet Store** | Hand assembled DIY hardware wallets, paid by Pix or Bitcoin with no account to create. Watch only xpub, every address derived locally, buyer data destroyed 72h after delivery by a scheduled command. |
+| **ALFERES** | Personnel, leave, headcount and health for the Military Police of Espírito Santo. Live at a unit of around 500 officers, about 20 concurrent users at peak. Administering and commanding are two axes that never mix, and the scope is enforced in SQL with a recursive CTE over the chain of command, not on the screen. |
+| **Jade DIY** | Off the shelf ESP32 boards turned into a working Blockstream Jade. Secure Boot signed firmware, a browser flasher so the owner updates alone, battery and touch logic for four boards. |
+| **Radar de Promo** | Deals picked up from the channels it watches, rewritten by an LLM, sent with a real affiliate link to WhatsApp groups and a Telegram channel with nobody in the loop. When a group hits its member cap, the next one is created and the invite already going around points there. |
+| **PMES Rosters and ISEO** | Monthly roster, daily roster and ISEO for a military police unit, printed on A4 letterhead exactly as the command signs it. Personnel arrive by service number from state systems instead of being retyped on three screens. |
 | **Escala e Folgas** | Shift and leave scheduling. Authorization lives in the token's `app_metadata`, because `user_metadata` is writable by the user. |
-| **Atlas Logistics** | Fleet and delivery routing. |
 | **Crypto Tracker** | On chain balance read from a pool of three Electrum servers, with a three source price cascade behind a circuit breaker. |
 | **Portal Cativo** | Voucher authentication for OpenWrt routers. The uplink monitor only declares the internet down when three independent targets fail, and waits three cycles before waking the admin, because a network hiccup is not an outage. |
 | **[selflabs.org](https://selflabs.org)** | This lab's landing page. Astro, bilingual, Cloudflare Workers, numbers pulled from the GitHub API instead of typed. |
 
+Parked, and labelled as parked: **Atlas Logistics**, which hides the real address
+of sender and receiver by splitting a delivery into hops between intermediaries,
+the final address only decrypted at the last hop.
+
 Most repositories here are private, because they carry production systems for
 real organizations. The public write up of each one, with what broke included,
 is at **[selflabs.org](https://selflabs.org)**.
+
+## Open, and meant to be used
+
+| | What it does |
+|---|---|
+| **[Tasmota IR](https://github.com/self-labs/tasmota-ir)** | Home Assistant integration to learn and send IR through any Tasmota board: climate for air conditioners, media player, fan, light and cover built from learned keys, one button per command. The emitter is a property of the appliance, set once, so it is never typed wrong. Under review for the HACS default store. |
+| **[Tasmota for KinCony](https://github.com/self-labs/tasmota-kincony)** | Browser flasher for Tasmota builds that fit the KinCony AG8 and KC868-A16v3, where the official binaries lose the W5500 Ethernet or leave the 16 relays behind expanders nobody enabled. Plug in by USB-C, click Install. |
+| **[Custom Branding](https://github.com/self-labs/ha-custom-branding)** | White label for Home Assistant: browser tab, login screen, loading logo and PWA icon, surviving every image update with nothing patched inside the container. |
+| **[cateim/cups](https://github.com/cateim/cups)** | CUPS in a multi arch image that turns a USB printer into an AirPrint network printer, rebuilt every Sunday and published only when a package moved. ![pulls](https://img.shields.io/docker/pulls/cateim/cups?style=flat-square&labelColor=0b2a2f&color=22d3ee&label=pulls) |
+| **[ai-usagebar-win](https://github.com/cateim/ai-usagebar-win)** | Claude and Codex plan quotas in the Windows tray, so the limit shows up before the agent goes quiet mid task. One `.exe`, no Rust toolchain. |
+| **[DIY](https://github.com/cateim/DIY)** | 27 Portuguese guides on self-hosting and home automation, each one with the Portainer stack ready to paste. |
 
 ## Five things that repeat in every project
 
@@ -86,16 +104,25 @@ Not wall principles. Each one shows up in the code of at least three projects.
 
 ## Reviewed by other people
 
-Thirteen pull requests accepted across eight repositories owned by seven
-different people, plus write access to somebody else's project.
+Twenty pull requests accepted across nine repositories owned by eight different
+people, plus write access to somebody else's project.
 
 - [**Blockstream/Jade**](https://github.com/Blockstream/Jade/pulls?q=is%3Apr+author%3ACaTeIM):
-  five pull requests accepted into the official firmware of the Jade hardware
-  wallet, starting with PR 260 in December 2025. Swapped buttons, USB JTAG,
-  Windows connectivity, battery and power logic across T-Display, T-Display S3
-  and Waveshare S3, and an i2c bus teardown fix. It is the firmware running on
-  the Jade DIY boards. They show as closed rather than merged because the
-  maintainers land the changes through their own branch.
+  six pull requests accepted and nine commits in the official firmware of the
+  Jade hardware wallet, from PR 260 in December 2025 to a user option that
+  rotates the camera image 180 degrees in September 2026, because two units of
+  the same board with the same camera module came out opposite ways up. Also
+  swapped buttons, USB JTAG, Windows connectivity, battery and power logic across
+  T-Display, T-Display S3 and Waveshare S3, and an i2c bus teardown fix. It is
+  the firmware running on the Jade DIY boards. Most show as closed rather than
+  merged because the maintainers land the changes through their own branch.
+- [**Tasmota**](https://github.com/arendst/Tasmota/pulls?q=is%3Apr+author%3ACaTeIM):
+  two pull requests merged in September 2026. One releases the UART0 console on
+  ESP32-S3, C3 and C6 when a template uses those pins, which was keeping the
+  Ethernet of KinCony boards down unless a USB cable was plugged in. The other
+  lets raw IR frames choose their emitter: on a board with several
+  transmitters, every learned raw code left through the first one while the
+  command still answered `Done`.
 - [**Origo**](https://github.com/oroderico/origo), by Oderico: another person's
   project, where I fix bugs with write access to the repository. It generates a
   BIP39 seed from human thrown dice, built after roughly 88 million dollars left
@@ -107,8 +134,14 @@ different people, plus write access to somebody else's project.
   two stopped deleting third party hooks and stopped polluting someone else's
   log. All with tests.
 - [**FrankMD, Home Assistant and others**](https://github.com/search?q=is%3Apr+author%3ACaTeIM+is%3Amerged&type=pullrequests):
-  three more accepted in FrankMD and fixes in two third party Home Assistant
-  components, always with the test case that reproduces the problem.
+  three more accepted in FrankMD, two fixes in a third party Home Assistant
+  component, a translation in another, and a few smaller ones.
+
+Under review right now: Tasmota IR into the
+[HACS default store](https://github.com/hacs/default/pull/11235), large link
+preview cards in [evolution-go](https://github.com/evolution-foundation/evolution-go/pull/207),
+two more Electrolux fixes for Home Assistant, and a one click HACS install for
+an Intelbras alarm integration.
 
 ---
 
