@@ -67,7 +67,6 @@ is at **[selflabs.org](https://selflabs.org)**.
 | **[Custom Branding](https://github.com/self-labs/ha-custom-branding)** | White label for Home Assistant: browser tab, login screen, loading logo and PWA icon, surviving every image update with nothing patched inside the container. |
 | **[cateim/cups](https://github.com/cateim/cups)** | CUPS in a multi arch image that turns a USB printer into an AirPrint network printer, rebuilt every Sunday and published only when a package moved. ![pulls](https://img.shields.io/docker/pulls/cateim/cups?style=flat-square&labelColor=0b2a2f&color=22d3ee&label=pulls) |
 | **[ai-usagebar-win](https://github.com/cateim/ai-usagebar-win)** | Claude and Codex plan quotas in the Windows tray, so the limit shows up before the agent goes quiet mid task. One `.exe`, no Rust toolchain. |
-| **[DIY](https://github.com/cateim/DIY)** | 27 Portuguese guides on self-hosting and home automation, each one with the Portainer stack ready to paste. |
 
 ## Five things that repeat in every project
 
